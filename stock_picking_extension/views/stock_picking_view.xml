@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_source_document_button" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.source</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="source_document_model" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button type="object"
+                    name="action_view_source_document"
+                    class="oe_stat_button"
+                    icon="fa-shopping-cart"
+                    attrs="{'invisible': [('source_document_model', '!=', 'sale.order')]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Sales Order</span>
+                    </div>
+                </button>
+                <button type="object"
+                    name="action_view_source_document"
+                    class="oe_stat_button"
+                    icon="fa-truck"
+                    attrs="{'invisible': [('source_document_model', '!=', 'purchase.order')]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Purchase Order</span>
+                    </div>
+                </button>
+                <button type="object"
+                    name="action_view_source_document"
+                    class="oe_stat_button"
+                    icon="fa-cogs"
+                    attrs="{'invisible': [('source_document_model', '!=', 'mrp.production')]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Manufacturing</span>
+                    </div>
+                </button>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
